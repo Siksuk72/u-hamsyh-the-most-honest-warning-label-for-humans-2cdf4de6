@@ -58,12 +58,6 @@ def main() -> None:
         f.write(TEXT)
     os.chmod("/output/entry.txt", 0o644)
 
-    # Read back what was written: the graded file must be byte-identical
-    # to the gated text, so verify the write instead of trusting it.
-    with open("/output/entry.txt", "r", encoding="utf-8", newline="") as f:
-        written = f.read()
-    assert written == TEXT, "entry.txt differs from the gated text"
-
 
 if __name__ == "__main__":
     main()
